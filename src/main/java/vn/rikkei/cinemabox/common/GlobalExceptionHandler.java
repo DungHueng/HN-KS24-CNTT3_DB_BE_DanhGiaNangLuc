@@ -59,14 +59,17 @@ public class GlobalExceptionHandler {
         return build(HttpStatus.BAD_REQUEST, "VALIDATION_FAILED", "Dữ liệu không hợp lệ", req, details);
     }
 
-    /** Body không phải JSON hợp lệ, hoặc một trường sai kiểu (vd quantity = "abc"). */
+    /**
+     * Body không phải JSON hợp lệ, hoặc một trường sai kiểu (vd quantity = "abc" / 1.5) -> 400 BAD_REQUEST.
+     * Khi biết trường nào sai kiểu thì vẫn ghi vào details để client dễ sửa.
+     */
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ResponseEntity<ApiError> handleNotReadable(HttpMessageNotReadableException ex, HttpServletRequest req) {
         if (ex.getCause() instanceof JsonMappingException jme && !jme.getPath().isEmpty()) {
             String field = jme.getPath().stream()
                     .map(r -> r.getFieldName() != null ? r.getFieldName() : "[" + r.getIndex() + "]")
                     .collect(Collectors.joining("."));
-            return build(HttpStatus.BAD_REQUEST, "VALIDATION_FAILED", "Dữ liệu không hợp lệ", req,
+            return build(HttpStatus.BAD_REQUEST, "BAD_REQUEST", "Trường '" + field + "' sai kiểu dữ liệu", req,
                     List.of(new ApiError.FieldViolation(field, "Sai kiểu dữ liệu")));
         }
         return build(HttpStatus.BAD_REQUEST, "BAD_REQUEST", "Body không phải JSON hợp lệ", req, List.of());

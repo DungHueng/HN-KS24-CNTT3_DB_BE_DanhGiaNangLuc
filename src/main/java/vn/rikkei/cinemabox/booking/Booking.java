@@ -37,7 +37,7 @@ public class Booking {
     @Column(name = "total_amount", nullable = false)
     private Long totalAmount;
 
-    /** CONFIRMED hoặc CANCELLED */
+    /** CONFIRMED hoặc CANCELLED; PENDING chỉ tồn tại tạm thời trong lúc chờ cổng thanh toán. */
     @Column(nullable = false, length = 10)
     private String status;
 

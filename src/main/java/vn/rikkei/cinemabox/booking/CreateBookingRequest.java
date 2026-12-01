@@ -13,7 +13,7 @@ public record CreateBookingRequest(
         Long showtimeId,
 
         @NotNull(message = "quantity là bắt buộc")
-        @Min(value = 1, message = "quantity phải từ 1 đến 8")
-        @Max(value = 8, message = "quantity phải từ 1 đến 8")
+        @Min(value = 1, message = "quantity phải từ 1 đến 10")
+        @Max(value = 10, message = "quantity phải từ 1 đến 10")
         Integer quantity) {
 }
