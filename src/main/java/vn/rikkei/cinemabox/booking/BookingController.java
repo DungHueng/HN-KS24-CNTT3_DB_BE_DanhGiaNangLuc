@@ -1,8 +1,13 @@
 package vn.rikkei.cinemabox.booking;
 
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
@@ -14,9 +19,15 @@ public class BookingController {
         this.bookingService = bookingService;
     }
 
-    /** GET /api/bookings/3 */
     @GetMapping("/{id}")
     public BookingDetailResponse getById(@PathVariable Long id) {
         return bookingService.getById(id);
+    }
+
+    /** POST /api/bookings */
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public BookingResponse create(@Valid @RequestBody CreateBookingRequest request) {
+        return bookingService.create(request);
     }
 }
